@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Mind Your Dose: email confirmation</title>
+<style>body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#F4F7F6;color:#13261f;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:1rem;box-sizing:border-box}
+main{background:#fff;border-radius:16px;max-width:24rem;width:100%;padding:2rem;text-align:center;box-shadow:0 2px 12px #0001}
+.icon{width:64px;height:64px;border-radius:50%;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff;background:#0F766E}
+.bad .icon{background:#B42318}h1{font-size:1.35rem;margin:.5rem 0}.brand{color:#0F766E;font-weight:700}</style></head><body>
+<main id="box"><p class="brand">Mind Your Dose</p><div class="icon" id="icon">?</div><h1 id="title">Check your email</h1>
+<p id="text">Open this page using the confirmation link in the email we sent you.</p><noscript><p>Please turn on JavaScript to see the result.</p></noscript></main>
+<script>
+(function () {
+  var p = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
+  var get = function (k) { return p.get(k) || q.get(k); };
+  var show = function (icon, title, text, bad) {
+    document.getElementById("icon").textContent = icon;
+    document.getElementById("title").textContent = title;
+    document.getElementById("text").textContent = text;
+    document.getElementById("box").className = bad ? "bad" : "";
+  };
+  if (get("error") || get("error_code"))
+    show("✕", "Verification failed", "This link has expired or was already used. Open the app and try to sign in. If that does not work, create the account again with the same email to get a new link.", true);
+  else if (get("access_token"))
+    show("✓", "Email verified", "Your account is ready. Go back to the Mind Your Dose app and sign in.", false);
+  // remove sign-in tokens from the address bar and history
+  if (location.hash || location.search) history.replaceState(null, "", location.pathname);
+})();
+</script></body></html>
