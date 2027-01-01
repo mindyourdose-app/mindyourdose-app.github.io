@@ -1,1 +1,1 @@
-# doseaware-app
+# mindyourdose-app
